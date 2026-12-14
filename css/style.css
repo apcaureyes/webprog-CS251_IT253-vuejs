@@ -67,3 +67,7 @@ th {
     border-radius: 5px;
     display: inline-block;
 }
+#app {
+    background-color: lightgreen;
+    display: inline;
+}
