@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Vue v-for Images</title>
-    
 </head>
 <body>
     <h1>Vue Example</h1>
@@ -14,37 +13,24 @@
     </div>
 
     <div id="app2">
-        <div v-for="item in items" :key="item.name" class="card">
-            <img :src="item.img" :alt="item.name" width="100">
-            <p>{{ item.name }}</p>
+        <div v-for="food in manyFoods" :key="food.name">
+            <img :src="food.url" :alt="food.name" width="100">
+            <p>{{ food.name }}</p>
         </div>
     </div>
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/food.js"></script>
     <script>
-        const { createApp } = Vue;
-
-        createApp({
+        const app = Vue.createApp({
             data() {
                 return {
                     message: "Hello World!"
                 };
             }
-        }).mount("#app");
+        });
 
-        createApp({
-            data() {
-                return {
-                    items: [
-                        { name: "Burrito", img: "img/burrito.png" },
-                        { name: "Salad", img: "img/salad.png" },
-                        { name: "Cake", img: "img/cake.png" },
-                        { name: "Soup", img: "img/soup.png" },
-                        { name: "Fish", img: "img/fish.png" }
-                    ]
-                };
-            }
-        }).mount("#app2");
+        app.mount("#app");
     </script>
 </body>
 </html>
