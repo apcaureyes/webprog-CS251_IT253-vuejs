@@ -1,10 +1,10 @@
-  const app = Vue.createApp({
-   data() {
-    return {
-     message: "Moved css and js into their own folder/files"
-    }
-   }
-  })
-  
-  app.mount('#app')
 
+const app = Vue.createApp({
+    data() {
+        return {
+            message: "Welcome to Kian's Vue page!"
+        };
+    }
+});
+
+app.mount('#app');
