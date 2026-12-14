@@ -1,36 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Vue Website</title>
+    <meta charset="UTF-8">
+    <title>Vue v-for Images</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <h1>Vue Demo</h1>
-    <p>The message below comes from the data property of the Vue app using {{ message }} inside the div with the id "app".</p>
+    <h1>Vue Example</h1>
+    <p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
 
     <div id="app">
         {{ message }}
     </div>
 
     <div id="app2">
-        <div v-for="food in manyFoods" :key="food.name">
-            <img :src="food.url" :alt="food.name" width="100">
-            <p>{{ food.name }}</p>
+        <div v-for="item in items" :key="item.name" class="card">
+            <img :src="item.img" :alt="item.name" width="100">
+            <p>{{ item.name }}</p>
         </div>
     </div>
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <script src="js/food.js"></script>
     <script>
-        const app = Vue.createApp({
+        const { createApp } = Vue;
+
+        createApp({
             data() {
                 return {
                     message: "Hello World!"
                 };
             }
-        });
+        }).mount("#app");
 
-        app.mount("#app");
+        createApp({
+            data() {
+                return {
+                    items: [
+                        { name: "Burrito", img: "img/burrito.png" },
+                        { name: "Salad", img: "img/salad.png" },
+                        { name: "Cake", img: "img/cake.png" },
+                        { name: "Soup", img: "img/soup.png" },
+                        { name: "Fish", img: "img/fish.png" }
+                    ]
+                };
+            }
+        }).mount("#app2");
     </script>
 </body>
 </html>
